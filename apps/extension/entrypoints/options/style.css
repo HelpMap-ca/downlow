@@ -1,0 +1,87 @@
+:root {
+  --paper: #f6f5f1;
+  --ink: #1f2422;
+  --ink-soft: #4a524e;
+  --line: #d9d6cd;
+  --accent: #2f6f5e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161917;
+    --ink: #ecebe6;
+    --ink-soft: #b6bbb6;
+    --line: #2c302d;
+    --accent: #58a892;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.7 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+.lede {
+  color: var(--ink-soft);
+  margin-top: 0.25rem;
+}
+.card {
+  background: color-mix(in srgb, var(--paper) 92%, var(--ink) 8%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+dl {
+  margin: 0;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+dl > div:last-child {
+  border-bottom: 0;
+}
+dt {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+dd {
+  margin: 0;
+}
+.note {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  border-left: 3px solid var(--line);
+  padding-left: 0.85rem;
+}
+code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+}
+a {
+  color: var(--accent);
+}

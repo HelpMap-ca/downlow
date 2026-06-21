@@ -1,0 +1,13 @@
+{
+  "name": "@noad/model",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./browser": "./browserProvider.ts"
+  },
+  "comment": "@huggingface/transformers is intentionally NOT a hard dependency — browserProvider loads it via a guarded dynamic import so the scaffold builds without downloading model runtimes. Add it when wiring build PR-41."
+}

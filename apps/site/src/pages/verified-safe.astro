@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="What 'verified safe' means — noad" description="noad's download is 'verified safe' because of four things you can check yourself: signed installers, published checksums, reproducible builds, and a link to the exact source commit.">
+  <section aria-labelledby="vs-h">
+    <h1 id="vs-h">What "verified safe" means here</h1>
+    <p class="lede">
+      "Safe" should never be a sticker you're asked to trust. For noad it's four
+      concrete things — and you can check every one yourself.
+    </p>
+
+    <ol class="checklist" style="margin-top:2rem;list-style:none">
+      <li>
+        <span class="mark">1.</span>
+        <span>
+          <strong>Signed installers.</strong> Each installer is code-signed
+          (Windows Authenticode, macOS notarization). Your operating system
+          checks the signature before it runs. We publish the signing
+          certificate's subject so you can confirm it's us.
+        </span>
+      </li>
+      <li>
+        <span class="mark">2.</span>
+        <span>
+          <strong>Published checksums.</strong> We publish a SHA-256 for every
+          file and a signed <code>SHASUMS</code> list. Run one command after
+          downloading; if the fingerprint matches, the file wasn't tampered with
+          in transit. <a href="/download">See the verify command →</a>
+        </span>
+      </li>
+      <li>
+        <span class="mark">3.</span>
+        <span>
+          <strong>Reproducible builds.</strong> Our CI builds from a tagged
+          commit and publishes build provenance (attestations). Anyone can
+          rebuild from the same source and get the same artifact — so the binary
+          can't hide anything the source doesn't show.
+        </span>
+      </li>
+      <li>
+        <span class="mark">4.</span>
+        <span>
+          <strong>Open source, exact commit.</strong> Every release links to the
+          precise commit it was built from. Read the code, diff it, build it
+          yourself. Nothing about noad is hidden from you.
+          <a href="https://github.com/noad-ca/noad" rel="noopener">View the source →</a>
+        </span>
+      </li>
+    </ol>
+
+    <h2>And what noad does <em>not</em> do</h2>
+    <ul class="checklist">
+      <li><span class="mark">·</span><span>No trackers, no analytics that follow you, no ad SDKs — on this site or in the app.</span></li>
+      <li><span class="mark">·</span><span>Your browsing and your preferences stay on your device by default. The only thing that can ever be sent is an opt-in, anonymized "this card was wrong" report — and only when you choose to send it.</span></li>
+      <li><span class="mark">·</span><span>No account, no sign-in, no cloud profile.</span></li>
+    </ul>
+
+    <p class="note" style="margin-top:2rem">
+      Honest caveat: noad replaces ad slots in your browser. On some sites that
+      may bump into the site's terms or change its layout — you can turn noad off
+      per site at any time. We never falsify clicks or impressions; we only
+      replace what's drawn on your own screen.
+    </p>
+
+    <p style="margin-top:2rem">
+      <a class="btn" href="/download">Download — verified safe →</a>
+    </p>
+  </section>
+</Base>

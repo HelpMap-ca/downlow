@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.output/
+.astro/
+.wxt/
+**/src-tauri/target/
+
+# model weights / caches (never commit weights)
+*.gguf
+*.onnx
+.models/
+.cache/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log

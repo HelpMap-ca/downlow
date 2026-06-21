@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "noad model.config.json",
+  "type": "object",
+  "required": ["active", "models"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "comment": {},
+    "default": { "type": "string" },
+    "active": {
+      "type": "string",
+      "description": "Key (into `models`) of the currently selected model."
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "license", "licenseConfirmed", "browser", "helper", "promptTemplate"],
+        "properties": {
+          "label": { "type": "string" },
+          "license": { "type": "string" },
+          "licenseConfirmed": {
+            "type": "boolean",
+            "description": "Set true ONLY when the weights' license is confirmed permissive. Release tooling refuses to ship a model where this is false."
+          },
+          "browser": {
+            "type": "object",
+            "required": ["runtime", "repo", "dtype"],
+            "properties": {
+              "runtime": { "type": "string" },
+              "repo": { "type": "string" },
+              "dtype": { "type": "object", "additionalProperties": { "type": "string" } }
+            }
+          },
+          "helper": {
+            "type": "object",
+            "required": ["runtime", "gguf", "quant"],
+            "properties": {
+              "runtime": { "type": "string" },
+              "gguf": { "type": "string" },
+              "quant": { "type": "string" }
+            }
+          },
+          "promptTemplate": { "type": "string" }
+        }
+      }
+    }
+  }
+}

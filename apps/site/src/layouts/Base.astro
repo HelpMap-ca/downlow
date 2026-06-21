@@ -1,0 +1,53 @@
+---
+import "../styles/calm.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "noad — see the ad, honestly",
+  description = "A calm, on-device tool that replaces ads with an honest card: what is being sold, by whom, where, when, and why you are seeing it. Open source. Nothing leaves your device.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, "https://noad.ca")} />
+    <!-- No third-party scripts. No trackers. A tool about ad transparency ships none. -->
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="/">noad</a>
+        <nav aria-label="Primary">
+          <a href="/verified-safe">Verified safe</a>
+          <a href="/download">Download</a>
+          <a href="https://github.com/noad-ca/noad" rel="noopener">Source</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p>
+          noad is open source under Apache-2.0. Nothing leaves your device by
+          default. <a href="/verified-safe">What "verified safe" means →</a>
+        </p>
+        <p>© And Can Did Inc. · noad.ca</p>
+      </div>
+    </footer>
+  </body>
+</html>

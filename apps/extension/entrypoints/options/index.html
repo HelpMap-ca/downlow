@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>noad — dashboard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>noad</h1>
+      <p class="lede">Honest ad transparency, on your device.</p>
+
+      <section aria-labelledby="model-h" class="card">
+        <h2 id="model-h">On-device model</h2>
+        <dl>
+          <div><dt>Configured model</dt><dd id="model-active">…</dd></div>
+          <div><dt>Runtime</dt><dd id="model-runtime">…</dd></div>
+          <div><dt>Status</dt><dd id="model-loaded">…</dd></div>
+        </dl>
+        <p class="note">
+          Swap models in <code>model.config.json</code> — one file, no code
+          changes. Loading + caching arrives in build Phase 4.
+        </p>
+      </section>
+
+      <section aria-labelledby="next-h" class="card">
+        <h2 id="next-h">What's wired up so far</h2>
+        <ul>
+          <li>Ad-slot detection (open the console on any page — it logs what it finds).</li>
+          <li>Disclosure data model with observed / inferred / unknown status.</li>
+          <li>Pluggable model loader (status shown above).</li>
+        </ul>
+        <p class="note">
+          Replacement cards, the model loader, the desktop helper, parental
+          controls, and audit mode follow the plan in
+          <code>docs/build/00-INDEX.md</code>.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

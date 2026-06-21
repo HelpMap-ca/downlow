@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+
+// Placeholder release facts. The release CI (build PR-01) fills these in from a
+// tagged commit: real download URLs, the published SHA-256, and the signed
+// SHASUMS file. Until then they are clearly marked as not-yet-published.
+const version = "0.0.0-scaffold";
+const builtFromTag = "unreleased";
+const sha256 = "— published with the first signed release —";
+---
+
+<Base title="Download noad — verified safe" description="Download noad. Every build is signed, checksummed, reproducible, and traceable to the exact open-source commit it was built from.">
+  <section aria-labelledby="dl-h">
+    <h1 id="dl-h">Download noad</h1>
+    <p class="lede">
+      One download. Signed, checksummed, and traceable to the exact source it
+      was built from. Here's how to check it yourself before you trust it.
+    </p>
+
+    <div class="card" style="margin-top:1.5rem">
+      <p style="margin:0 0 1rem"><strong>noad {version}</strong> — extension + optional desktop helper</p>
+      <p>
+        <a class="btn" href="#" aria-disabled="true">Download for your browser →</a>
+      </p>
+      <p class="note" style="margin-top:1rem">
+        The first signed release is not published yet — this is the scaffold.
+        When it ships, this button links to the signed installer and the
+        checksums below are filled in automatically by the release pipeline.
+      </p>
+    </div>
+
+    <h2>Verify it before you trust it</h2>
+    <p>
+      Built from tag <code>{builtFromTag}</code>. After downloading, confirm the
+      file's fingerprint matches what we published:
+    </p>
+    <pre><code># macOS / Linux
+shasum -a 256 noad-installer
+
+# Windows (PowerShell)
+Get-FileHash .\noad-installer -Algorithm SHA256</code></pre>
+    <p>Expected SHA-256:</p>
+    <pre><code>{sha256}</code></pre>
+    <p class="note">
+      The full list lives in a signed <code>SHASUMS</code> file alongside the
+      release. If a fingerprint doesn't match, do not run the file —
+      <a href="/verified-safe">here's why that matters</a>.
+    </p>
+
+    <p style="margin-top:2rem">
+      <a class="btn secondary" href="/verified-safe">What "verified safe" means →</a>
+    </p>
+  </section>
+</Base>

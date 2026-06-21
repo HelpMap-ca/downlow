@@ -1,0 +1,63 @@
+{
+  "$schema": "./packages/model/model.config.schema.json",
+  "comment": [
+    "Single source of truth for which on-device model noad runs and how.",
+    "Swap models by editing THIS file only — no code changes. The ModelProvider",
+    "interface (packages/model/provider.ts) is model- and runtime-agnostic.",
+    "LICENSE NOTE: ship only permissively-licensed weights. Gemma uses the Gemma",
+    "Terms of Use (NOT OSI Apache-2.0) — confirm before shipping it as the public",
+    "default. The 'alternates' below are verified Apache-2.0 and safe to default to."
+  ],
+  "default": "gemma-class",
+  "active": "gemma-class",
+  "models": {
+    "gemma-class": {
+      "label": "Gemma-class small instruct (preferred default — verify license before public ship)",
+      "license": "Gemma Terms of Use",
+      "licenseConfirmed": false,
+      "browser": {
+        "runtime": "transformers.js",
+        "repo": "onnx-community/gemma-3-270m-it-ONNX",
+        "dtype": { "webgpu": "q4", "wasm": "q4" }
+      },
+      "helper": {
+        "runtime": "llama.cpp",
+        "gguf": "gemma model GGUF path (resolved by desktop helper)",
+        "quant": "Q4_K_M"
+      },
+      "promptTemplate": "gemma"
+    },
+    "qwen2.5-0.5b": {
+      "label": "Qwen2.5-0.5B-Instruct (Apache-2.0, verified)",
+      "license": "Apache-2.0",
+      "licenseConfirmed": true,
+      "browser": {
+        "runtime": "transformers.js",
+        "repo": "onnx-community/Qwen2.5-0.5B-Instruct",
+        "dtype": { "webgpu": "q4f16", "wasm": "q4" }
+      },
+      "helper": {
+        "runtime": "llama.cpp",
+        "gguf": "Qwen2.5-0.5B-Instruct GGUF path (resolved by desktop helper)",
+        "quant": "Q4_K_M"
+      },
+      "promptTemplate": "chatml"
+    },
+    "smollm2-360m": {
+      "label": "SmolLM2-360M-Instruct (Apache-2.0, verified)",
+      "license": "Apache-2.0",
+      "licenseConfirmed": true,
+      "browser": {
+        "runtime": "transformers.js",
+        "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "dtype": { "webgpu": "q4f16", "wasm": "q4" }
+      },
+      "helper": {
+        "runtime": "llama.cpp",
+        "gguf": "SmolLM2-360M-Instruct GGUF path (resolved by desktop helper)",
+        "quant": "Q4_K_M"
+      },
+      "promptTemplate": "chatml"
+    }
+  }
+}
