@@ -1,5 +1,15 @@
 ---
 import "../styles/calm.css";
+import "../styles/mapca.css";
+// Self-hosted fonts (no third-party font CDN — keeps the "no trackers" promise).
+// Same families map.ca uses: Lobster Two (wordmark), Open Sans, Inter (body),
+// Playfair Display (display headings).
+import "@fontsource/lobster-two/700.css";
+import "@fontsource/open-sans/400.css";
+import "@fontsource/open-sans/700.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/playfair-display/800.css";
 
 interface Props {
   title?: string;
@@ -8,7 +18,7 @@ interface Props {
 
 const {
   title = "downlow.ca — free, accessible, Apache-2.0 AI tools you own",
-  description = "Down Low Able: download a small open model once (Gemma, by Google, Apache-2.0), then add verified tool packages — a proven prompt plus an inference structure — to get free apps for bookkeeping, captioning, and more. On your device. Nothing phones home.",
+  description = "Down Low Able: download a small open model once (Gemma, by Google DeepMind, Apache-2.0), then add verified tool packages — a proven prompt plus an inference structure — to get free apps. On your device. Nothing phones home.",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, "https://downlow.ca");
@@ -25,14 +35,12 @@ const canonical = new URL(Astro.url.pathname, "https://downlow.ca");
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href={canonical} />
 
-    <!-- Open Graph / social -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="downlow.ca" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
 
-    <!-- SEO structured data: a free, Apache-2.0 software hub -->
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
@@ -53,14 +61,16 @@ const canonical = new URL(Astro.url.pathname, "https://downlow.ca");
         ],
       })}
     />
-    <!-- No third-party scripts. No trackers. -->
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
       <div class="wrap nav">
-        <a class="brand" href="/">downlow<span aria-hidden="true">.ca</span></a>
+        <a class="brand wordmark" href="/" aria-label="downlow.ca home">
+          <span class="wm-name">downlow</span><span class="wm-dot">.</span><span class="wm-ca">ca</span>
+        </a>
         <nav aria-label="Primary">
+          <a href="/#map">Map</a>
           <a href="/#get-model">Get a model</a>
           <a href="/tools">Tools</a>
           <a href="/verified-safe">Verified safe</a>
@@ -69,7 +79,7 @@ const canonical = new URL(Astro.url.pathname, "https://downlow.ca");
       </div>
     </header>
 
-    <main id="main" class="wrap">
+    <main id="main">
       <slot />
     </main>
 
@@ -77,8 +87,13 @@ const canonical = new URL(Astro.url.pathname, "https://downlow.ca");
       <div class="wrap">
         <p>
           Everything here is <strong>Apache-2.0</strong> and runs on your device.
-          Models by their authors (Gemma by Google 🙏); we link and credit, we
-          don't redistribute weights. <a href="/verified-safe">What "verified safe" means →</a>
+          <a href="/verified-safe">What "verified safe" means →</a>
+        </p>
+        <p class="attribution">
+          Built using <a href="https://ai.google.dev/gemma" rel="noopener">Gemma</a>,
+          a family of open models developed by Google DeepMind. downlow.ca is an
+          independent project and is not affiliated with, sponsored, or endorsed
+          by Google.
         </p>
         <p>© And Can Did Inc. · downlow.ca · <em>down-low-able</em></p>
       </div>

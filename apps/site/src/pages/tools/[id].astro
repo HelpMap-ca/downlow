@@ -10,6 +10,7 @@ const { tool } = Astro.props as { tool: ToolPackage };
 ---
 
 <Base title={`${tool.name} — downlow.ca`} description={tool.description}>
+  <div class="wrap">
   <section aria-labelledby="tool-h">
     <p><a href="/tools">← All tools</a></p>
     <h1 id="tool-h">{tool.name}</h1>
@@ -79,4 +80,5 @@ const { tool } = Astro.props as { tool: ToolPackage };
       <a class="btn secondary" href="/get-model">Don't have a model yet? →</a>
     </p>
   </section>
+  </div>
 </Base>

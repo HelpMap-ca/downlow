@@ -1,0 +1,44 @@
+---
+// The animated "Living Hero" — a calm, looping time-of-day sky (dawn → day →
+// dusk → night), with sun, moon, drifting clouds and night stars. Pure CSS, no
+// JS, no images. Imitates map.ca's hero. Honours prefers-reduced-motion.
+---
+
+<section class="hero" aria-label="downlow.ca">
+  <div class="sky day"></div>
+  <div class="sky dusk"></div>
+  <div class="sky night"></div>
+  <div class="sky dawn"></div>
+
+  <div class="sun" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="cloud c1" aria-hidden="true"></div>
+  <div class="cloud c2" aria-hidden="true"></div>
+  <div class="cloud c3" aria-hidden="true"></div>
+
+  <div class="ridge" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <span class="wordmark hero-wordmark">
+      <span class="wm-name">downlow</span><span class="wm-dot">.</span><span class="wm-ca">ca</span>
+    </span>
+
+    <blockquote class="hero-verse">
+      “Truly I tell you, whatever you did for one of the least of these brothers
+      and sisters of mine, you did for me.”
+      <cite>— Matthew 25:40</cite>
+    </blockquote>
+
+    <p class="hero-tagline">
+      <strong>down‑low‑able</strong> — get one small open model, then unlock
+      thousands of free apps. On your device. Nothing phones home.
+    </p>
+
+    <div class="hero-cta">
+      <a class="btn" href="#get-model">Get a safe model →</a>
+      <a class="btn secondary" href="#map" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.5)">See what's on the map</a>
+    </div>
+  </div>
+</section>

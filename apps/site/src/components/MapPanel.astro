@@ -1,0 +1,89 @@
+---
+import { listTools } from "@downlow/tools";
+
+// On downlow's map there are ONLY download pins — software people can run on
+// their device. Real tools come from the registry; a couple of placeholders
+// stand in for community uploads still on the way. (When someone uploads
+// software it arrives as a pin through the map infrastructure, but the download
+// and storage live entirely on downlow — not on map.ca.)
+const icons: Record<string, string> = {
+  "tidy-books": "📒",
+  "plain-captions": "💬",
+  noad: "🛡️",
+};
+
+const realPins = listTools().map((t, i) => ({
+  id: t.id,
+  title: t.name,
+  meta: `${t.category} · ${t.status}`,
+  icon: icons[t.id] ?? "⬇️",
+  href: `/tools/${t.id}`,
+  placeholder: false,
+  // scattered positions across the stylized map
+  pos: [
+    { x: 26, y: 44 },
+    { x: 58, y: 32 },
+    { x: 73, y: 62 },
+  ][i] ?? { x: 45, y: 50 },
+}));
+
+const placeholders = [
+  { id: "ph-sketch", title: "Sketch Studio", meta: "creative · coming soon", icon: "🎨", pos: { x: 40, y: 72 } },
+  { id: "ph-ledger", title: "Ledger Lite", meta: "bookkeeping · coming soon", icon: "📊", pos: { x: 85, y: 26 } },
+].map((p) => ({ ...p, href: "/tools", placeholder: true }));
+
+const pins = [...realPins, ...placeholders];
+---
+
+<section id="map" class="mapsection" aria-labelledby="map-h">
+  <h2 id="map-h" style="text-align:center">What's on the map</h2>
+  <p class="lede" style="max-width:56ch;margin-inline:auto;text-align:center">
+    Every pin here is a <strong>download</strong> — software you can run on the
+    model you already have. Upload a tool and it lands on the map as a pin; the
+    download itself lives on downlow, not on map.ca.
+  </p>
+
+  <div class="glasspanel" style="margin-top:1.5rem">
+    <div class="mapsearch">
+      <button class="balloon-btn" type="button" aria-label="Ask the downlow guide">🎈</button>
+      <div class="searchbox">
+        <span class="sicon" aria-hidden="true">🔍</span>
+        <input type="search" placeholder="Search download pins — bookkeeping, captions…" aria-label="Search download pins" />
+      </div>
+      <button class="report-btn" type="button" aria-label="Report">📣</button>
+      <button class="addpin-btn" type="button">+ Add a download</button>
+    </div>
+
+    <div class="maprow">
+      <div class="mapview" role="img" aria-label="A stylized map of available downloads">
+        {pins.map((p) => (
+          <a
+            class={`pin${p.placeholder ? " placeholder" : ""}`}
+            style={`left:${p.pos.x}%;top:${p.pos.y}%`}
+            href={p.href}
+            aria-label={`${p.title} — ${p.meta}`}
+          >
+            <span class="dot"><span>{p.icon}</span></span>
+            <span class="plabel">{p.title}</span>
+          </a>
+        ))}
+      </div>
+
+      <aside class="mapside" aria-label="Download pins in view">
+        <div class="sidehead">
+          <h3>Download pins in view</h3>
+          <span class="countpill">{pins.length}</span>
+        </div>
+        {pins.map((p) => (
+          <a class={`pintile${p.placeholder ? " placeholder" : ""}`} href={p.href}>
+            <span class="thumb">{p.icon}</span>
+            <span>
+              <span class="ptitle">{p.title}</span><br />
+              <span class="pmeta">{p.meta}</span>
+            </span>
+          </a>
+        ))}
+      </aside>
+    </div>
+  </div>
+</section>

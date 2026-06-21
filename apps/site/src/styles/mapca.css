@@ -1,0 +1,572 @@
+/* downlow.ca — a deliberate imitation of map.ca's look:
+   the Lobster-Two wordmark, the animated time-of-day "Living Hero", and the
+   map + frosted-glass sidebar. Brand palette borrowed from map.ca. */
+
+:root {
+  --brand-red: #e31e24;
+  --brand-ink: #0f0f0f;
+  --brand-white: #ffffff;
+  --brand-slate: #6b7280;
+  --brand-border: #e5e5e0;
+  --glass-light: rgba(255, 255, 255, 0.45);
+  --glass-card: rgba(255, 255, 255, 0.7);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-light: rgba(15, 15, 15, 0.5);
+    --glass-card: rgba(15, 15, 15, 0.7);
+    --brand-border: rgba(255, 255, 255, 0.15);
+  }
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Wordmark (map.ca style) ---------- */
+.wordmark {
+  text-decoration: none;
+  line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+}
+.wm-name {
+  font-family: "Lobster Two", cursive;
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--brand-ink);
+}
+.wm-dot,
+.wm-ca {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+}
+.wm-dot {
+  color: var(--brand-ink);
+}
+.wm-ca {
+  color: var(--brand-red);
+}
+@media (prefers-color-scheme: dark) {
+  .wm-name,
+  .wm-dot {
+    color: var(--brand-white);
+  }
+}
+
+/* ---------- Living Hero ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 72vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  border-bottom: 1px solid var(--brand-border);
+}
+
+/* Crossfading time-of-day sky layers. Each fades up in its window across a slow
+   loop so the scene drifts dawn → day → dusk → night and back. */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  opacity: 0;
+  animation: skycycle 120s linear infinite;
+}
+.sky.day {
+  background: linear-gradient(180deg, #8cbeff 0%, #c8e4ff 56%, #def0ff 100%);
+  animation-delay: 0s;
+}
+.sky.dusk {
+  background: linear-gradient(180deg, #783c78 0%, #ff7846 60%, #ff8c5f 100%);
+  animation-delay: -90s;
+}
+.sky.night {
+  background: linear-gradient(180deg, #0c1544 0%, #091032 56%, #050b22 100%);
+  animation-delay: -60s;
+}
+.sky.dawn {
+  background: linear-gradient(180deg, #78789e 0%, #ff965f 60%, #ff875f 100%);
+  animation-delay: -30s;
+}
+@keyframes skycycle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  18%,
+  82% {
+    opacity: 0;
+  }
+}
+
+/* Sun + moon ride a slow arc; sun shows by "day", moon by "night". */
+.sun,
+.moon {
+  position: absolute;
+  z-index: -2;
+  border-radius: 50%;
+  top: 16%;
+  left: 50%;
+}
+.sun {
+  width: clamp(54px, 6.4vmax, 96px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 0%,
+    #fff7d8 36%,
+    rgba(255, 228, 150, 0.55) 60%,
+    rgba(255, 210, 120, 0) 80%
+  );
+  box-shadow: 0 0 46px 6px rgba(255, 205, 135, 0.5);
+  animation: arc 120s ease-in-out infinite;
+}
+.moon {
+  width: clamp(42px, 4.8vmax, 72px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 38% 36%,
+    #fdfdfb 0%,
+    #eef2f9 48%,
+    rgba(198, 208, 224, 0.5) 72%,
+    rgba(198, 208, 224, 0) 84%
+  );
+  box-shadow: 0 0 30px 4px rgba(205, 218, 248, 0.32);
+  animation: arc 120s ease-in-out infinite;
+  animation-delay: -60s;
+}
+@keyframes arc {
+  0% {
+    transform: translate(-180%, 220%) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(0%, -40%) scale(1);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(180%, 220%) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Night stars — twinkle, fade in only during the night window. */
+.stars {
+  position: absolute;
+  inset: 0 0 30% 0;
+  z-index: -2;
+  opacity: 0;
+  animation: starnight 120s linear infinite;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 28% 8%, #fff, transparent),
+    radial-gradient(1px 1px at 42% 30%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 58% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 71% 26%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 83% 10%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 32%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 6% 38%, #fff, transparent);
+}
+@keyframes starnight {
+  0%,
+  35%,
+  100% {
+    opacity: 0;
+  }
+  50%,
+  70% {
+    opacity: 0.9;
+  }
+}
+
+/* Drifting soft clouds. */
+.cloud {
+  position: absolute;
+  z-index: -2;
+  height: 9vmax;
+  width: 26vw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  filter: blur(8px);
+  opacity: 0.7;
+  animation: drift linear infinite;
+}
+.cloud.c1 {
+  top: 22%;
+  animation-duration: 130s;
+}
+.cloud.c2 {
+  top: 38%;
+  width: 34vw;
+  animation-duration: 180s;
+  animation-delay: -40s;
+}
+.cloud.c3 {
+  top: 14%;
+  width: 20vw;
+  animation-duration: 150s;
+  animation-delay: -90s;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-40vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+
+/* Horizon ridge for depth. */
+.ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: 26%;
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0) 0%, rgba(10, 14, 20, 0.55) 100%);
+  clip-path: polygon(0 60%, 12% 48%, 24% 56%, 38% 40%, 52% 52%, 66% 38%, 78% 50%, 90% 42%, 100% 54%, 100% 100%, 0 100%);
+}
+
+/* Hero content overlay. */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  max-width: 52rem;
+}
+.hero-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+}
+.hero-wordmark .wm-name {
+  font-size: clamp(3.5rem, 2rem + 9vw, 7rem);
+  color: #fff;
+}
+.hero-wordmark .wm-dot {
+  font-size: clamp(3rem, 1.6rem + 8vw, 6rem);
+  color: #fff;
+}
+.hero-wordmark .wm-ca {
+  font-size: clamp(3rem, 1.6rem + 8vw, 6rem);
+  color: var(--brand-red);
+}
+.hero-verse {
+  margin: 0.5rem auto 0;
+  max-width: 40ch;
+  color: #fff;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1rem + 0.6vw, 1.4rem);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+.hero-verse cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+  opacity: 0.92;
+}
+.hero-tagline {
+  margin: 1.25rem auto 0;
+  max-width: 44ch;
+  color: #fff;
+  font-size: clamp(1.05rem, 1rem + 0.5vw, 1.35rem);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+.hero-cta {
+  margin-top: 1.75rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Calm: stop the sky/sun/clouds; settle on a pleasant daytime scene. */
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .sun,
+  .moon,
+  .stars,
+  .cloud {
+    animation: none;
+  }
+  .sky.day {
+    opacity: 1;
+  }
+  .sky.dawn,
+  .sky.dusk,
+  .sky.night,
+  .moon,
+  .stars {
+    opacity: 0;
+  }
+  .sun {
+    transform: translate(0%, -10%);
+    opacity: 1;
+  }
+}
+
+/* ---------- Map + sidebar (map.ca style) ---------- */
+.mapsection {
+  max-width: 78rem;
+  margin: 3rem auto;
+  padding-inline: var(--gap);
+}
+.glasspanel {
+  background: var(--glass-light);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--brand-border);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.4);
+  padding: 1rem;
+}
+
+/* search bar */
+.mapsearch {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.searchbox {
+  position: relative;
+  flex: 1;
+}
+.searchbox input {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--brand-border);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  padding: 0 2.5rem 0 2.4rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.searchbox .sicon {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+}
+.balloon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.report-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px dashed var(--accent);
+  background: transparent;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.addpin-btn {
+  height: 44px;
+  border-radius: 999px;
+  border: 2px dashed var(--brand-red);
+  color: var(--brand-red);
+  background: transparent;
+  padding: 0 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.addpin-btn:hover {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.maprow {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 60rem) {
+  .maprow {
+    grid-template-columns: 1fr 360px;
+  }
+}
+
+/* stylized map (no third-party tiles → no trackers) */
+.mapview {
+  position: relative;
+  min-height: 420px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--brand-border);
+  background:
+    radial-gradient(120% 80% at 20% 20%, #cfe8d4 0%, transparent 45%),
+    radial-gradient(100% 70% at 80% 30%, #d7e7f5 0%, transparent 50%),
+    radial-gradient(120% 90% at 60% 90%, #e7e2cf 0%, transparent 55%),
+    #eef1ec;
+}
+@media (prefers-color-scheme: dark) {
+  .mapview {
+    background:
+      radial-gradient(120% 80% at 20% 20%, #1d2a22 0%, transparent 45%),
+      radial-gradient(100% 70% at 80% 30%, #1a2530 0%, transparent 50%),
+      radial-gradient(120% 90% at 60% 90%, #2a261c 0%, transparent 55%),
+      #12150f;
+  }
+}
+.mapview::after {
+  /* faint grid */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+/* download pins */
+.pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.pin .dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--brand-red);
+  border: 2px solid #fff;
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+}
+.pin .dot span {
+  transform: rotate(45deg);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.pin.placeholder .dot {
+  background: var(--brand-slate);
+  opacity: 0.85;
+}
+.pin .plabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--glass-card);
+  backdrop-filter: blur(8px);
+  padding: 0.05rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--brand-border);
+  white-space: nowrap;
+}
+
+/* sidebar */
+.mapside {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+.mapside .sidehead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.mapside .sidehead h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-family: "Inter", sans-serif;
+  letter-spacing: 0;
+}
+.countpill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--brand-red);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+}
+.pintile {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  background: var(--glass-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--brand-border);
+  border-left: 3px solid var(--brand-red);
+  border-radius: 12px;
+  padding: 0.6rem;
+}
+.pintile.placeholder {
+  border-left-color: var(--brand-slate);
+  opacity: 0.85;
+}
+.pintile:hover {
+  background: color-mix(in srgb, var(--glass-card) 80%, var(--ink) 8%);
+}
+.pintile .thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--brand-red) 14%, transparent);
+  font-size: 1.4rem;
+}
+.pintile.placeholder .thumb {
+  background: color-mix(in srgb, var(--brand-slate) 18%, transparent);
+}
+.pintile .ptitle {
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pintile .pmeta {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.pintile .ptag {
+  display: inline-block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-slate);
+}
+.attribution {
+  font-size: 0.85rem;
+}
