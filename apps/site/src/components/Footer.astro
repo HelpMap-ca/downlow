@@ -1,0 +1,57 @@
+---
+interface Props {
+  /** Render as a full-height snap section (homepage "About" panel). */
+  asSnapSection?: boolean;
+  id?: string;
+}
+const { asSnapSection = false, id } = Astro.props;
+const Tag = asSnapSection ? "section" : "footer";
+---
+
+<Tag id={id} class={`sitefooter${asSnapSection ? " as-section" : ""}`} aria-label="About downlow.ca">
+  <div class="footwrap">
+    <div class="footbrand">
+      <span class="wordmark">
+        <span class="wm-name">downlow</span><span class="wm-dot">.</span><span class="wm-ca">ca</span>
+      </span>
+      <p><em>down‑low‑able</em> — free, accessible, Apache‑2.0 AI tools you own.</p>
+    </div>
+
+    <nav class="footcol" aria-label="Site">
+      <h3>downlow</h3>
+      <a href="/#the-map">The map</a>
+      <a href="/get-model">Get a model</a>
+      <a href="/tools">Tools</a>
+      <a href="/verified-safe">Verified safe</a>
+      <a href="https://github.com/downlow-ca/downlow" rel="noopener">Source code</a>
+    </nav>
+
+    <div class="footcol">
+      <h3>The map family</h3>
+      <a href="https://map.ca" rel="noopener">Map.ca</a>
+      <span class="footmuted">Map.Foundation</span>
+      <span class="footmuted">And Can Did Inc.</span>
+      <p class="footmuted small">
+        Software uploaded to downlow appears on the map as a pin — the downloads
+        and storage live on downlow, not on map.ca.
+      </p>
+    </div>
+
+    <div class="footcol">
+      <h3>Credits & license</h3>
+      <p class="footmuted small">
+        Built using <a href="https://ai.google.dev/gemma" rel="noopener">Gemma</a>,
+        a family of open models developed by <strong>Google DeepMind</strong>.
+        Powered by Gemma 4, released by Google under the Apache‑2.0 license.
+        downlow.ca is independent and not affiliated with, sponsored, or endorsed
+        by Google.
+      </p>
+      <p class="footmuted small">
+        Everything here is <strong>Apache‑2.0</strong> — the safest, freest
+        license, and the honest home for on‑device AI.
+      </p>
+    </div>
+  </div>
+
+  <p class="footlegal">© And Can Did Inc. · downlow.ca · Apache‑2.0</p>
+</Tag>

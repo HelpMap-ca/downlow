@@ -33,6 +33,9 @@ importers:
 
   apps/site:
     dependencies:
+      '@downlow/model':
+        specifier: workspace:*
+        version: link:../../packages/model
       '@downlow/tools':
         specifier: workspace:*
         version: link:../../packages/tools

@@ -42,6 +42,12 @@ export function resolveActiveModel(): ResolvedModel {
   return resolveModel(config.active as string);
 }
 
+/** Every model configured in model.config.json — for the "LLMs" sidebar. */
+export function listModels(): ResolvedModel[] {
+  const models = config.models as unknown as RawModels;
+  return Object.keys(models).map((id) => ({ id, ...models[id] }) as ResolvedModel);
+}
+
 /**
  * Guardrail for build PR-01 / release: refuse to ship a model whose license we
  * haven't confirmed. The default (Gemma) is flagged unconfirmed on purpose.

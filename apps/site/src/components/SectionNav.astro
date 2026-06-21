@@ -1,0 +1,60 @@
+---
+// Right-edge section dots — map.ca's homepage navigator. Hidden on small
+// screens. First-party vanilla JS only (no framework, no tracker).
+const sections = [
+  { id: "home-hero", label: "Welcome" },
+  { id: "the-map", label: "The map" },
+  { id: "downloads-body", label: "Downloads" },
+  { id: "about-footer", label: "About" },
+];
+---
+
+<nav class="sectionnav" aria-label="Page sections">
+  <span class="snav-line" aria-hidden="true"><span class="snav-fill"></span></span>
+  {sections.map((s, i) => (
+    <a class="snav-dot" href={`#${s.id}`} data-i={i} aria-label={s.label}>
+      <span class="snav-tip">{s.label}</span>
+    </a>
+  ))}
+</nav>
+
+<script>
+  const nav = document.querySelector(".sectionnav");
+  if (nav) {
+    const dots = Array.from(nav.querySelectorAll<HTMLAnchorElement>(".snav-dot"));
+    const fill = nav.querySelector<HTMLElement>(".snav-fill");
+    const ids = dots.map((d) => d.getAttribute("href")!.slice(1));
+    const targets = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+
+    const setActive = (i: number) => {
+      dots.forEach((d, j) => d.classList.toggle("active", j === i));
+      if (fill && dots.length > 1) {
+        fill.style.transform = `scaleY(${i / (dots.length - 1)})`;
+      }
+    };
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const i = ids.indexOf(e.target.id);
+            if (i >= 0) setActive(i);
+          }
+        }
+      },
+      { threshold: 0.5 },
+    );
+    targets.forEach((t) => obs.observe(t));
+
+    dots.forEach((d) => {
+      d.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        const id = d.getAttribute("href")!.slice(1);
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    setActive(0);
+  }
+</script>

@@ -1,0 +1,97 @@
+---
+import { listTools } from "@downlow/tools";
+import { listModels, resolveActiveModel } from "@downlow/model";
+
+const tools = listTools();
+const categories = ["all", ...Array.from(new Set(tools.map((t) => t.category)))];
+const models = listModels();
+const activeId = resolveActiveModel().id;
+
+const icons: Record<string, string> = {
+  "tidy-books": "📒",
+  "plain-captions": "💬",
+  noad: "🛡️",
+};
+---
+
+<section id="downloads-body" class="bodysection" aria-labelledby="body-h">
+  <div class="bodycard glasspanel">
+    <!-- Body (main): directory + filters -->
+    <div class="bodymain">
+      <div class="bodyhead">
+        <h2 id="body-h">Downloads directory</h2>
+        <p class="footmuted small">Free apps that run on the model you already have.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filter by category">
+        {categories.map((c, i) => (
+          <button class={`chip${i === 0 ? " active" : ""}`} data-cat={c} type="button">
+            {c}
+          </button>
+        ))}
+      </div>
+
+      <div class="dirgrid">
+        {tools.map((t) => (
+          <a class="dirtile" data-cat={t.category} href={`/tools/${t.id}`}>
+            <span class="dirthumb">{icons[t.id] ?? "⬇️"}</span>
+            <span class="dirtitle">{t.name}</span>
+            <span class="footmuted small">{t.tagline}</span>
+            <span class="badges">
+              <span class="badge apache">Apache‑2.0</span>
+              <span class={`badge ${t.status}`}>{t.status}</span>
+            </span>
+          </a>
+        ))}
+        <a class="dirtile placeholder" data-cat="all" href="/tools">
+          <span class="dirthumb">＋</span>
+          <span class="dirtitle">Request a tool</span>
+          <span class="footmuted small">Tell us what you need, or contribute one.</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BodySidebar: the LLMs + details -->
+    <aside class="bodyside" aria-labelledby="models-h">
+      <h3 id="models-h">Models you can run</h3>
+      <p class="footmuted small">Pick one base model — every tool runs on it.</p>
+      <ul class="modellist">
+        {models.map((m) => (
+          <li class={`modelrow${m.id === activeId ? " active" : ""}`}>
+            <div class="modeltop">
+              <span class="modelname">{m.label}</span>
+              {m.id === activeId && <span class="countpill">default</span>}
+            </div>
+            <div class="badges">
+              <span class={`badge ${m.licenseConfirmed ? "apache" : "experimental"}`}>{m.license}</span>
+              <span class="badge">{m.browser.runtime}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <a class="btn" href="/get-model" style="margin-top:0.75rem">Get a model →</a>
+      <p class="footmuted small" style="margin-top:0.75rem">
+        Swap models any time — it's one line in <code>model.config.json</code>.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<script>
+  // First-party category filter — no framework.
+  const root = document.querySelector(".bodysection");
+  if (root) {
+    const chips = root.querySelectorAll<HTMLButtonElement>(".chip");
+    const tiles = root.querySelectorAll<HTMLElement>(".dirtile");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const cat = chip.dataset.cat;
+        chips.forEach((c) => c.classList.toggle("active", c === chip));
+        tiles.forEach((t) => {
+          const show = cat === "all" || t.dataset.cat === cat || t.dataset.cat === "all";
+          t.style.display = show ? "" : "none";
+        });
+      });
+    });
+  }
+</script>

@@ -2,87 +2,17 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import MapPanel from "../components/MapPanel.astro";
-import { listTools } from "@downlow/tools";
-
-const tools = listTools();
-
-const tiers = [
-  { device: "Most phones", model: "Gemma 4 — small", note: "fast, light, runs on a typical phone" },
-  { device: "Most laptops", model: "Gemma 4 — medium", note: "a good balance for everyday laptops" },
-  { device: "Powerful PC", model: "Gemma 4 — large", note: "best quality on a desktop or gaming PC" },
-];
+import BodyWindow from "../components/BodyWindow.astro";
+import Footer from "../components/Footer.astro";
+import SectionNav from "../components/SectionNav.astro";
 ---
 
-<Base>
-  <Hero />
-  <MapPanel />
-
-  <div class="wrap">
-    <section id="get-model" aria-labelledby="gm-h">
-      <h2 id="gm-h">Step 1 — Get a model, once</h2>
-      <p class="lede" style="max-width:54ch">
-        We recommend <strong>Gemma</strong> — small, capable open models from
-        <strong>Google DeepMind</strong> 🙏, released under the
-        <a href="https://ai.google.dev/gemma/apache_2" rel="noopener">Apache‑2.0 license</a>.
-        Pick the size that fits your device. It downloads once and runs locally.
-      </p>
-      <div class="tier-grid" style="margin-top:1.5rem">
-        {tiers.map((t) => (
-          <div class="card tier">
-            <span class="device">{t.device}</span>
-            <span class="model">{t.model}</span>
-            <span style="color:var(--ink-soft);font-size:0.95rem">{t.note}</span>
-            <span class="badges"><span class="badge apache">Apache‑2.0</span><span class="badge">by Google DeepMind</span></span>
-            <a class="btn" href="/get-model" style="margin-top:0.5rem">Get it — verified safe →</a>
-          </div>
-        ))}
-      </div>
-      <p class="note" style="margin-top:1.25rem">
-        Powered by Gemma 4, an open‑weights model released by Google under the
-        Apache‑2.0 license. We link to Google's official downloads and show you
-        how to check the file yourself — <a href="/verified-safe">here's how we mean "safe"</a>.
-      </p>
-    </section>
-
-    <section aria-labelledby="play-h">
-      <h2 id="play-h">Step 2 — Add tools, and the apps appear</h2>
-      <p class="lede" style="max-width:56ch">
-        GitHub shares <em>repos</em>. We go a level up. A
-        <strong>verified tool package</strong> bundles a <strong>proven prompt</strong>
-        with an <strong>inference structure</strong> (how the model is wired).
-        Point your model at one and you have an app — free.
-      </p>
-    </section>
-
-    <section aria-labelledby="tools-h">
-      <h2 id="tools-h">Tools you can use today</h2>
-      <div class="tool-grid" style="margin-top:1.25rem">
-        {tools.map((t) => (
-          <a class="card tool-card" href={`/tools/${t.id}`}>
-            <span class="name">{t.name}</span>
-            <span style="color:var(--ink-soft)">{t.tagline}</span>
-            <span class="badges">
-              <span class="badge apache">Apache‑2.0</span>
-              <span class={`badge ${t.status}`}>{t.status}</span>
-              <span class="badge">{t.category}</span>
-            </span>
-          </a>
-        ))}
-      </div>
-      <p style="margin-top:1.25rem"><a class="btn secondary" href="/tools">See all tools →</a></p>
-    </section>
-
-    <section aria-labelledby="why-h">
-      <h2 id="why-h">Why Apache‑2.0, only</h2>
-      <ul class="checklist">
-        <li><span class="mark">✓</span><span><strong>Safest for you.</strong> A real, OSI‑approved license with an explicit patent grant — no surprise terms, no rug‑pulls.</span></li>
-        <li><span class="mark">✓</span><span><strong>Truly free to build on.</strong> Communities and small businesses can ship tools without a lawyer.</span></li>
-        <li><span class="mark">✓</span><span><strong>Where the search is going.</strong> "Apache 2.0", "on‑device AI", "free local LLM" are rising queries — and we want to be the honest home for them.</span></li>
-      </ul>
-      <p style="margin-top:2rem">
-        <a class="btn" href="/get-model">Get a safe model →</a>
-        <a class="btn secondary" href="/tools" style="margin-left:0.75rem">Browse the tools</a>
-      </p>
-    </section>
+<Base fullpage>
+  <SectionNav />
+  <div id="main" class="snap">
+    <Hero />
+    <MapPanel />
+    <BodyWindow />
+    <Footer asSnapSection id="about-footer" />
   </div>
 </Base>

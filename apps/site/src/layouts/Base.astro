@@ -1,9 +1,8 @@
 ---
 import "../styles/calm.css";
 import "../styles/mapca.css";
+import Footer from "../components/Footer.astro";
 // Self-hosted fonts (no third-party font CDN — keeps the "no trackers" promise).
-// Same families map.ca uses: Lobster Two (wordmark), Open Sans, Inter (body),
-// Playfair Display (display headings).
 import "@fontsource/lobster-two/700.css";
 import "@fontsource/open-sans/400.css";
 import "@fontsource/open-sans/700.css";
@@ -14,11 +13,15 @@ import "@fontsource/playfair-display/800.css";
 interface Props {
   title?: string;
   description?: string;
+  /** Homepage = full-height snap shell: no header, no wrapper, no auto footer
+   *  (the page supplies its own footer as the last snap section). */
+  fullpage?: boolean;
 }
 
 const {
   title = "downlow.ca — free, accessible, Apache-2.0 AI tools you own",
   description = "Down Low Able: download a small open model once (Gemma, by Google DeepMind, Apache-2.0), then add verified tool packages — a proven prompt plus an inference structure — to get free apps. On your device. Nothing phones home.",
+  fullpage = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, "https://downlow.ca");
@@ -62,41 +65,19 @@ const canonical = new URL(Astro.url.pathname, "https://downlow.ca");
       })}
     />
   </head>
-  <body>
+  <body class={fullpage ? "fullpage" : ""}>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site">
-      <div class="wrap nav">
-        <a class="brand wordmark" href="/" aria-label="downlow.ca home">
-          <span class="wm-name">downlow</span><span class="wm-dot">.</span><span class="wm-ca">ca</span>
-        </a>
-        <nav aria-label="Primary">
-          <a href="/#map">Map</a>
-          <a href="/#get-model">Get a model</a>
-          <a href="/tools">Tools</a>
-          <a href="/verified-safe">Verified safe</a>
-          <a href="https://github.com/downlow-ca/downlow" rel="noopener">Source</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
-      <slot />
-    </main>
-
-    <footer class="site">
-      <div class="wrap">
-        <p>
-          Everything here is <strong>Apache-2.0</strong> and runs on your device.
-          <a href="/verified-safe">What "verified safe" means →</a>
-        </p>
-        <p class="attribution">
-          Built using <a href="https://ai.google.dev/gemma" rel="noopener">Gemma</a>,
-          a family of open models developed by Google DeepMind. downlow.ca is an
-          independent project and is not affiliated with, sponsored, or endorsed
-          by Google.
-        </p>
-        <p>© And Can Did Inc. · downlow.ca · <em>down-low-able</em></p>
-      </div>
-    </footer>
+    {
+      fullpage ? (
+        <slot />
+      ) : (
+        <>
+          <main id="main">
+            <slot />
+          </main>
+          <Footer />
+        </>
+      )
+    }
   </body>
 </html>
