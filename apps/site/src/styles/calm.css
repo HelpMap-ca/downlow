@@ -267,3 +267,147 @@ pre {
   border-left: 3px solid var(--line);
   padding-left: 1rem;
 }
+
+/* The verse, sitting directly under the title. */
+.verse {
+  margin: 0.25rem 0 1.25rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: clamp(1.05rem, 1rem + 0.5vw, 1.3rem);
+  max-width: 44ch;
+}
+.verse cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  margin-top: 0.35rem;
+  color: var(--accent);
+}
+
+/* Numbered "play" steps. */
+.steps {
+  display: grid;
+  gap: 1rem;
+  counter-reset: step;
+  padding: 0;
+  list-style: none;
+}
+.steps > li {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.steps > li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* Device-tiered model picks. */
+.tier-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 46rem) {
+  .tier-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.tier {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.tier .device {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.tier .model {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+/* Tool catalog. */
+.tool-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 46rem) {
+  .tool-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.tool-card {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  text-decoration: none;
+  color: inherit;
+}
+.tool-card .name {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.tool-card:hover .name {
+  color: var(--accent);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+.badge {
+  font-size: 0.72rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.badge.apache {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.badge.verified {
+  color: var(--accent);
+}
+.badge.community {
+  color: var(--inferred);
+}
+.badge.experimental {
+  color: var(--unknown);
+}
+
+dl.spec {
+  display: grid;
+  gap: 0.5rem;
+}
+dl.spec > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+dl.spec dt {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+dl.spec dd {
+  margin: 0;
+}

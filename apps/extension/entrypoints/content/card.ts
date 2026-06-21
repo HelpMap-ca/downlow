@@ -1,5 +1,5 @@
-import type { Disclosure, DisclosureField } from "@noad/disclosure";
-import { STATUS_LABEL } from "@noad/disclosure";
+import type { Disclosure, DisclosureField } from "@downlow/disclosure";
+import { STATUS_LABEL } from "@downlow/disclosure";
 
 /**
  * Build the calm transparency card as a detached DOM node. Placeholder for

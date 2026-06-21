@@ -7,9 +7,11 @@ interface Props {
 }
 
 const {
-  title = "noad — see the ad, honestly",
-  description = "A calm, on-device tool that replaces ads with an honest card: what is being sold, by whom, where, when, and why you are seeing it. Open source. Nothing leaves your device.",
+  title = "downlow.ca — free, accessible, Apache-2.0 AI tools you own",
+  description = "Down Low Able: download a small open model once (Gemma, by Google, Apache-2.0), then add verified tool packages — a proven prompt plus an inference structure — to get free apps for bookkeeping, captioning, and more. On your device. Nothing phones home.",
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, "https://downlow.ca");
 ---
 
 <!doctype html>
@@ -20,18 +22,49 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, "https://noad.ca")} />
-    <!-- No third-party scripts. No trackers. A tool about ad transparency ships none. -->
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="downlow.ca" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+
+    <!-- SEO structured data: a free, Apache-2.0 software hub -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Down Low Able",
+        alternateName: "downlow.ca",
+        url: "https://downlow.ca",
+        description:
+          "Advocacy and distribution for free, accessible, Apache-2.0 on-device AI tools.",
+        keywords: [
+          "Apache 2.0",
+          "on-device AI",
+          "free local LLM",
+          "Gemma",
+          "accessible AI tools",
+          "offline AI apps",
+        ],
+      })}
+    />
+    <!-- No third-party scripts. No trackers. -->
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
       <div class="wrap nav">
-        <a class="brand" href="/">noad</a>
+        <a class="brand" href="/">downlow<span aria-hidden="true">.ca</span></a>
         <nav aria-label="Primary">
+          <a href="/#get-model">Get a model</a>
+          <a href="/tools">Tools</a>
           <a href="/verified-safe">Verified safe</a>
-          <a href="/download">Download</a>
-          <a href="https://github.com/noad-ca/noad" rel="noopener">Source</a>
+          <a href="https://github.com/downlow-ca/downlow" rel="noopener">Source</a>
         </nav>
       </div>
     </header>
@@ -43,10 +76,11 @@ const {
     <footer class="site">
       <div class="wrap">
         <p>
-          noad is open source under Apache-2.0. Nothing leaves your device by
-          default. <a href="/verified-safe">What "verified safe" means →</a>
+          Everything here is <strong>Apache-2.0</strong> and runs on your device.
+          Models by their authors (Gemma by Google 🙏); we link and credit, we
+          don't redistribute weights. <a href="/verified-safe">What "verified safe" means →</a>
         </p>
-        <p>© And Can Did Inc. · noad.ca</p>
+        <p>© And Can Did Inc. · downlow.ca · <em>down-low-able</em></p>
       </div>
     </footer>
   </body>

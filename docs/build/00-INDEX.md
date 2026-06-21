@@ -1,25 +1,35 @@
-# noad — Master Build Prompt (00-INDEX)
+# downlow — Master Build Prompt (00-INDEX)
 
-> This is the executable spec for noad. Hand any phase to an engineer or an AI agent and it can be built without further context. It is incremental: each PR is independently shippable and leaves the product in a working state. Build top to bottom.
+> *"Truly I tell you, whatever you did for one of the least of these brothers and sisters of mine, you did for me."* — **Matthew 25:40**
+
+> This is the executable spec for **downlow** (downlow.ca). Hand any phase to an engineer or an AI agent and it can be built without further context. It is incremental: each PR is independently shippable and leaves the product in a working state. Build top to bottom.
 
 ---
 
 ## 0. What we are building (read this first)
 
-**noad** is a calm, on-device **ad-transparency accessibility tool** at **noad.ca**.
+**downlow.ca — "Down Low Able"** is an advocacy site and distribution hub for **free, accessible, Apache-2.0 AI tools**. The name is a play on words: *downloadable*, kept on the *low* (on your own device), and *able* (accessibility). The play:
 
-When noad detects an ad slot in a web page, instead of letting it render as a blank "your content resumes in 5…4…3…" countdown, noad **replaces the slot with a transparency card** that says, in plain language:
+1. **Get a model once.** Recommend a safe, verified **Gemma** download (by Google 🙏, Apache-2.0), sized to the user's device. Runs on-device; nothing phones home.
+2. **Add tools, get apps.** A **verified tool package** bundles an **inference structure** (how the model is wired) with a **proven prompt** (tested to work) and **golden examples** (that prove it). Point the already-downloaded model at one → an app: bookkeeping, captioning, writing help, and more — free.
+3. **Community + the map.** Anyone can contribute a tool package; the best are featured and tie into **[map.ca](https://map.ca)** so people find real, local help.
+
+**Apache-2.0 only** — safest for users (a real OSI license with a patent grant, no surprise terms), truly free to build on, and the honest home for a rising search trend. Gemma 4 is Apache-2.0 ([source](https://ai.google.dev/gemma/apache_2)); older Gemma 1/2/3 use the Gemma Terms of Use; Qwen2.5/SmolLM2 are verified Apache-2.0 alternates.
+
+### The first tool we build: noad
+
+To prove the whole stack end-to-end, the reference tool is **noad** — a calm, on-device **ad-transparency** browser tool. When noad detects an ad slot, instead of a blank "your content resumes in 5…4…3…" countdown, it **replaces the slot with a transparency card** that says, in plain language:
 
 - **What** is being sold
 - **By whom** — the brand, and the ad seller behind it
 - **Where / when** — the page and time
 - **Why** — the targeting reason
 
-A one-tap prompt (*"show me less of this"*) updates the user's **own on-device model** and preferences. noad is **open source**, **local-first** (nothing leaves the device by default), and **community-driven** (disclosure quality grows via a shared, signed catalog). Because it runs on the user's device, **parents set a local password** for parental guidance. An **audit mode** exposes the full who/what/where/when/why and the raw signals behind every card.
+A one-tap prompt (*"show me less of this"*) updates the user's **own on-device model**. noad is **local-first**, **community-driven** (a shared, signed catalog), has **local parental controls**, and an **audit mode** that exposes the raw signals behind every card. Phases 2–7 below build noad; Phase 1 builds the downlow.ca site and Phase T defines the tool-package format every future tool uses.
 
 ### The non-negotiable principle — honesty
 
-**noad never fabricates a disclosure.** Every card field is exactly one of:
+Honesty is the rule across all of downlow: a tool is only "verified" when its golden examples pass, and **noad never fabricates a disclosure.** Every card field is exactly one of:
 
 - `observed` — read from a real signal
 - `inferred` — a labelled heuristic guess
@@ -36,22 +46,24 @@ The model is **only** a gentle re-phraser of facts noad already holds. It is **n
 
 | Component | Choice |
 | --- | --- |
-| Landing page | **Astro** (static, zero-JS by default, no trackers) |
+| Advocacy site + tool catalog | **Astro** (static, zero-JS by default, no trackers) — downlow.ca |
 | Extension | **WXT** + TypeScript + Vite (cross-browser MV3) |
 | Desktop helper | **Tauri 2 + Rust** |
 | Helper model runtime | **llama.cpp** (`llama-cpp-2`) or bundled llamafile (GGUF) |
 | In-browser model runtime | **transformers.js** (`@huggingface/transformers`) — WebGPU→WASM, IndexedDB cache |
-| Default model | **Gemma-class** small instruct, **pluggable** via `model.config.json`; verified-Apache-2.0 alternates: Qwen2.5-0.5B, SmolLM2 |
+| Default model | **Gemma 4** small instruct (Apache-2.0), **pluggable** via `model.config.json`; verified alternates: Qwen2.5-0.5B, SmolLM2 |
+| Tool packages | typed manifest in **packages/tools**: base model + inference structure + proven prompt + golden examples; Apache-2.0 only |
 
 ### Repo layout
 
 ```
-noad/
+downlow/
 ├─ docs/build/00-INDEX.md        ← this file
-├─ apps/site/                    ← Astro landing page
-├─ apps/extension/               ← WXT MV3 extension
-├─ apps/helper/                  ← Tauri desktop helper (Phase 5)
-├─ packages/disclosure/          ← disclosure data model + extractors
+├─ apps/site/                    ← downlow.ca advocacy site + tool catalog (Astro)
+├─ apps/extension/               ← noad — the first tool (WXT MV3)
+├─ apps/helper/                  ← Tauri desktop helper for noad (Phase 5)
+├─ packages/tools/               ← the verified tool-package format + tools (Phase T)
+├─ packages/disclosure/          ← noad's disclosure data model + extractors
 ├─ packages/model/               ← pluggable ModelProvider + providers
 ├─ packages/catalog/             ← signed community disclosure catalog (Phase 6)
 └─ model.config.json             ← the one file that selects the model
@@ -84,23 +96,51 @@ noad/
 
 ---
 
-## Phase 1 — Landing page (noad.ca)
+## Phase 1 — downlow.ca advocacy site
 
 ### PR-10 · Astro skeleton + a11y baseline
-**Goal:** Calm, fast, tracker-free landing shell.
-**Key files:** `apps/site/astro.config.mjs`, `apps/site/src/layouts/Base.astro`, `apps/site/src/pages/index.astro`, `apps/site/src/styles/calm.css`.
-**Details:** reduced-motion default, prefers-color-scheme, skip link, visible focus, large hit targets, no third-party scripts, optional cookieless self-hosted metric only.
-**Acceptance:** `pnpm site:build` passes; axe reports 0 serious/critical; Lighthouse a11y ≥ 95; zero third-party network requests.
+**Goal:** Calm, fast, tracker-free shell for downlow.ca.
+**Key files:** `apps/site/astro.config.mjs`, `apps/site/src/layouts/Base.astro`, `apps/site/src/styles/calm.css`, `apps/site/public/robots.txt`.
+**Details:** reduced-motion default, prefers-color-scheme, skip link, visible focus, large hit targets, no third-party scripts. SEO: canonical, Open Graph, `WebSite` JSON-LD with the Apache-2.0 / on-device keywords.
+**Acceptance:** `pnpm site:build` passes; axe 0 serious/critical; Lighthouse a11y ≥ 95; zero third-party network requests.
 
-### PR-11 · "Verified safe download" CTA + honest explainer
-**Goal:** One clear download CTA whose "safe" claim is backed by facts, not a badge.
-**Key files:** `apps/site/src/pages/index.astro` (hero + single CTA), `apps/site/src/pages/download.astro`, `apps/site/src/pages/verified-safe.astro`, `apps/site/src/components/ChecksumBlock.astro`.
-**Details:** The explainer states exactly four verifiable facts and how to check each: (1) **signed installers** (show cert subject), (2) **published SHA-256 + signed `SHASUMS`** with a copy-paste verify command, (3) **reproducible build** + provenance link, (4) link to the **exact open-source commit/tag** the binary was built from. No vague trust language.
-**Acceptance:** CTA reaches `download.astro`; checksums + verify command render; "what verified-safe means" lists the four facts; copy is plain-language (≈ grade 8).
+### PR-11 · Home: title + verse + the play + Gemma CTA
+**Goal:** Communicate the mission in one calm screen.
+**Key files:** `apps/site/src/pages/index.astro`, `apps/site/src/pages/get-model.astro`, `apps/site/src/pages/verified-safe.astro`.
+**Details:** H1 "Down Low Able" with **Matthew 25:40 directly under the title**; the 3-step play (get a model once → add tools → community + map); **device-tiered Gemma download** crediting Google (link to the official Gemma page, don't re-host weights); "why Apache-2.0 only" with the SEO/trend angle. "Verified safe" is backed by concrete facts (real license, source link, checksums for anything we host, golden-example proof for tools) — never a vague badge.
+**Acceptance:** verse renders under the title; Gemma tiers + Google credit present; `/get-model` and `/verified-safe` render; copy ≈ grade 8.
+
+### PR-12 · Tool catalog pages (data-driven from packages/tools)
+**Goal:** Browse and inspect every tool.
+**Key files:** `apps/site/src/pages/tools/index.astro`, `apps/site/src/pages/tools/[id].astro`.
+**Details:** read the registry from `@downlow/tools`; list cards with Apache-2.0 + status + category badges; a detail page per tool via `getStaticPaths` showing base model, inference structure, **the proven prompt verbatim**, and the golden examples. Status (`verified`/`community`/`experimental`) is shown honestly.
+**Acceptance:** every tool in the registry has a page; the proven prompt and goldens render; adding a tool to the registry adds a page with no other code change.
 
 ---
 
-## Phase 2 — Extension skeleton + ad detection
+## Phase T — The verified tool-package format (the "ready for apps" core)
+
+### PR-T0 · Tool-package manifest + validator
+**Goal:** The typed format that turns a downloaded model into apps.
+**Key files:** `packages/tools/manifest.ts`, `packages/tools/manifest.test.ts`.
+**Details:** `ToolPackage` = `{ id, name, tagline, description, category, baseModel, systemPrompt (the proven prompt), inference (the structure: single-shot|pipeline + I/O contract + steps), golden[] (proof), license: 'Apache-2.0', author, status, distribution, mapTieIn? }`. `validateToolPackage()` enforces: Apache-2.0 only; base model exists in `model.config.json`; **`verified` requires golden examples AND a license-confirmed base model**. CI-gated.
+**Acceptance:** validator rejects non-Apache, unknown base model, and a `verified` tool with no goldens; all catalog tools validate clean.
+
+### PR-T1 · Seed tools + registry
+**Goal:** Worked examples that prove the format.
+**Key files:** `packages/tools/registry.ts`, `packages/tools/tools/tidy-books.ts`, `tools/plain-captions.ts`, `tools/noad.ts`.
+**Details:** **Tidy Books** (bookkeeping, single-shot), **Plain Captions** (accessibility, Whisper→Gemma pipeline), and **noad** (browser-extension tool). Each carries a proven prompt + golden examples.
+**Acceptance:** `pnpm test` passes; the catalog pages render all three.
+
+### PR-T2 · Golden-example runner (turns "community" → "verified")
+**Goal:** Actually run each tool's goldens against the base model and gate `verified` on passing.
+**Key files:** `packages/tools/runGoldens.ts`, CI step.
+**Details:** load the `baseModel` via `@downlow/model`, run each golden's input through the proven prompt, assert the output contains the `expectContains` substrings; flip status to `verified` only when all pass in CI. This is what makes "verified" honest rather than a label.
+**Acceptance:** a tool whose goldens fail cannot be marked `verified`; the runner reports pass/fail per example.
+
+---
+
+## Phase 2 — noad: extension skeleton + ad detection
 
 ### PR-20 · WXT MV3 skeleton
 **Goal:** Installable dev extension across Chrome/Firefox/Edge.

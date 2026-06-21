@@ -1,20 +1,25 @@
 {
-  "name": "noad",
+  "name": "downlow",
   "version": "0.0.0",
   "private": true,
-  "description": "noad — a calm, on-device ad-transparency accessibility tool. Replaces ad slots with honest 'what / who / where / when / why' cards.",
+  "description": "Down Low Able (downlow.ca) — advocacy + distribution for free, accessible, Apache-2.0 AI tools. Download a model once, then add verified tool packages (model + inference structure + a proven prompt) to get thousands of free apps.",
   "license": "Apache-2.0",
-  "homepage": "https://noad.ca",
+  "homepage": "https://downlow.ca",
   "type": "module",
   "packageManager": "pnpm@9.12.0",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "site:dev": "pnpm --filter @noad/site dev",
-    "site:build": "pnpm --filter @noad/site build",
-    "ext:dev": "pnpm --filter @noad/extension dev",
-    "ext:build": "pnpm --filter @noad/extension build",
+    "site:dev": "pnpm --filter @downlow/site dev",
+    "site:build": "pnpm --filter @downlow/site build",
+    "ext:dev": "pnpm --filter @downlow/noad dev",
+    "ext:build": "pnpm --filter @downlow/noad build",
+    "test": "vitest run",
     "typecheck": "tsc -b --pretty"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.9"
   }
 }

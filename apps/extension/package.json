@@ -1,8 +1,9 @@
 {
-  "name": "@noad/extension",
+  "name": "@downlow/noad",
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "description": "noad — a featured downlow.ca tool. Replaces ad slots with an honest transparency card.",
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
@@ -12,8 +13,8 @@
     "postinstall": "wxt prepare"
   },
   "dependencies": {
-    "@noad/disclosure": "workspace:*",
-    "@noad/model": "workspace:*"
+    "@downlow/disclosure": "workspace:*",
+    "@downlow/model": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

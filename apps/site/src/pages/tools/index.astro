@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import { listTools } from "@downlow/tools";
+
+const tools = listTools();
+---
+
+<Base
+  title="Tools — downlow.ca"
+  description="Free, Apache-2.0 tool packages that turn your on-device model into apps: bookkeeping, accessibility captioning, honest ad transparency, and more."
+>
+  <section aria-labelledby="t-h">
+    <h1 id="t-h">Tools</h1>
+    <p class="lede">
+      Each tool is a verified package — a proven prompt plus an inference
+      structure — that runs on the model you already downloaded. All Apache‑2.0,
+      all on your device.
+    </p>
+
+    <div class="tool-grid" style="margin-top:1.5rem">
+      {tools.map((t) => (
+        <a class="card tool-card" href={`/tools/${t.id}`}>
+          <span class="name">{t.name}</span>
+          <span style="color:var(--ink-soft)">{t.tagline}</span>
+          <p style="margin:0.3rem 0 0;color:var(--ink-soft);font-size:0.95rem">{t.description}</p>
+          <span class="badges">
+            <span class="badge apache">Apache‑2.0</span>
+            <span class={`badge ${t.status}`}>{t.status}</span>
+            <span class="badge">{t.category}</span>
+            <span class="badge">{t.distribution === "browser-extension" ? "extension" : "tool package"}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <p class="note" style="margin-top:1.5rem">
+      Want to contribute a tool? A package is a small, inspectable manifest with
+      golden examples that prove the prompt works. The community builds these;
+      the best become <a href="https://map.ca" rel="noopener">map</a>‑connected help.
+    </p>
+  </section>
+</Base>

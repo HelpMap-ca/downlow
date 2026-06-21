@@ -1,5 +1,5 @@
 {
-  "name": "@noad/site",
+  "name": "@downlow/site",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -10,6 +10,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@downlow/tools": "workspace:*",
     "astro": "^4.16.0"
   }
 }

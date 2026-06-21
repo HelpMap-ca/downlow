@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+
+const tiers = [
+  {
+    device: "Most phones",
+    model: "Gemma 4 — small",
+    note: "The lightest build. Fast on a typical modern phone. Great for captioning, writing help, and quick questions.",
+  },
+  {
+    device: "Most laptops",
+    model: "Gemma 4 — medium",
+    note: "A good balance of quality and speed for everyday laptops.",
+  },
+  {
+    device: "Powerful PC",
+    model: "Gemma 4 — large",
+    note: "Best quality, for desktops and gaming PCs with more memory.",
+  },
+];
+---
+
+<Base
+  title="Get a model — downlow.ca"
+  description="Get a safe, Apache-2.0 Gemma model (by Google) sized to your device, and learn how to verify the download yourself before you trust it."
+>
+  <section aria-labelledby="gm-h">
+    <h1 id="gm-h">Get a model</h1>
+    <p class="lede">
+      One download powers every tool on downlow. We recommend
+      <strong>Gemma</strong>, by <strong>Google</strong> 🙏 — small open models
+      under the <a href="https://ai.google.dev/gemma/apache_2" rel="noopener">Apache‑2.0 license</a>.
+      Pick your device size below.
+    </p>
+
+    <div class="tier-grid" style="margin-top:1.5rem">
+      {tiers.map((t) => (
+        <div class="card tier">
+          <span class="device">{t.device}</span>
+          <span class="model">{t.model}</span>
+          <span style="color:var(--ink-soft);font-size:0.95rem">{t.note}</span>
+          <span class="badges"><span class="badge apache">Apache‑2.0</span><span class="badge">by Google</span></span>
+          <a class="btn" href="https://ai.google.dev/gemma" rel="noopener" style="margin-top:0.5rem">Open Google's Gemma page →</a>
+        </div>
+      ))}
+    </div>
+
+    <p class="note" style="margin-top:1.25rem">
+      We link to Google's official Gemma downloads rather than re‑hosting the
+      weights. The exact current size names and links live on Google's page;
+      we'll keep this guide pointed at the right place.
+    </p>
+
+    <h2>Check it before you trust it</h2>
+    <p>
+      Whether it's a model or a tool, never run a file you can't verify. For
+      anything we host, we publish a checksum so you can confirm it wasn't
+      tampered with:
+    </p>
+    <pre><code># macOS / Linux
+shasum -a 256 the-file
+
+# Windows (PowerShell)
+Get-FileHash .\the-file -Algorithm SHA256</code></pre>
+    <p>
+      Then compare it to the published value. <a href="/verified-safe">What "verified safe" means →</a>
+    </p>
+
+    <p style="margin-top:2rem">
+      <a class="btn" href="/tools">Now add some tools →</a>
+    </p>
+  </section>
+</Base>

@@ -1,66 +1,57 @@
-# noad
+# Down Low Able — downlow.ca
 
-**A calm, on-device ad-transparency tool. An accessibility tool.**
+> *"Truly I tell you, whatever you did for one of the least of these brothers and sisters of mine, you did for me."* — **Matthew 25:40**
 
-Today an ad is often a blank screen and a countdown — *"your content resumes in 5… 4… 3…"*. You're told to wait, but never told what just happened. **noad** does the opposite. When it detects an ad slot, it replaces that slot with a calm, honest **transparency card** that explains, in plain language:
+**downlow.ca** is an advocacy site and distribution hub for **free, accessible, Apache-2.0 AI tools**. The name is a play on words: **down‑low‑able** — *downloadable*, kept on the *low* (on your own device, no gatekeepers), and *able* (accessibility for everyone).
 
-- **What** is being sold
-- **By whom** (the brand and the ad seller behind it)
-- **Where / when** you're seeing it
-- **Why** you're seeing it (the targeting reason)
+## The play
 
-A simple prompt after you see something — *"show me less of this"* — honestly updates **your own on-device model** and preferences, so your dashboard becomes more yours over time. Because noad lives **on your device**, parents can set an **easy local password** for proper parental guidance, and an **audit mode** lets anyone see the full who/what/where/when/why behind every card.
+Almost everyone already carries a phone or laptop powerful enough to run a small open model on‑device. So we start there:
 
-> noad is open source and community-driven. Disclosure quality grows as the community contributes. By default, **nothing leaves your device.**
+1. **Get the model — once.** At the top of the site we recommend a **safe, verified [Gemma](https://ai.google.dev/gemma) download** (by Google — thank you 🙏), sized to your device. Apache‑2.0, runs locally, nothing phones home.
+2. **Add tools — endlessly.** GitHub shares *repos*. We go a level up: a **verified tool package** bundles an **inference structure** (how the model is wired) with a **proven prompt** (one that's been tested to actually work). Point your already‑downloaded model at a tool package and you have an **app** — bookkeeping, captioning, video editing, tutoring — for free.
+3. **Community gives the tools.** Anyone can contribute a verified tool package. The best ones get featured and **tie into [the map](https://map.ca)** so people can find real, local help.
 
----
+One download. Then thousands of free apps. On your device. Owned by you.
 
-## The one rule: noad never makes things up
+## Why Apache‑2.0, only
 
-Every field on a card is one of three things, and it's always labelled:
+- **Safest for users** — a real OSI‑approved license with an explicit patent grant; no surprise terms.
+- **Truly free to build on** — communities and small businesses can ship tools without a lawyer.
+- **It's where the search is going** — "Apache 2.0", "on‑device AI", "free local LLM" are rising queries; being the clear, honest home for them is good for people *and* good for SEO.
 
-| Status | Meaning |
-| --- | --- |
-| **observed** | Read from a real signal (the ad's own markup, `ads.txt`, `sellers.json`, a "Why am I seeing this?" disclosure). |
-| **inferred** | A reasonable guess from heuristics — **always shown as a guess.** |
-| **unknown** | We couldn't verify it. We say so. We never fill the gap with a guess dressed as a fact. |
-
-The on-device model is only ever a **gentle re-phraser** of facts noad already has. It is never a source of facts. A traceability check demotes any claim the model can't trace back to a real signal to **unknown**. "No fabricated field" is a tested, CI-enforced invariant.
-
----
+We recommend **Gemma 4** (Apache‑2.0 — [source](https://ai.google.dev/gemma/apache_2)) as the default base model, with verified alternates (Qwen2.5, SmolLM2) one config line away. Older Gemma 1/2/3 use the Gemma Terms of Use, so we're explicit about which is which.
 
 ## What's in this repo
 
 ```
-noad/
-├─ docs/build/00-INDEX.md   ← the master build prompt (the executable spec, Phase 0–7)
+downlow/
+├─ docs/build/00-INDEX.md     ← the master build prompt (executable spec)
 ├─ apps/
-│  ├─ site/                  ← noad.ca landing page (Astro, static, no trackers)
-│  └─ extension/             ← browser extension (WXT, MV3): detect + replace ad slots
+│  ├─ site/                    ← downlow.ca (Astro, static, no trackers)
+│  └─ extension/               ← noad — a featured tool (honest ad transparency)
 └─ packages/
-   ├─ disclosure/            ← the disclosure data model (observed / inferred / unknown)
-   └─ model/                 ← pluggable, model-agnostic on-device model loader
+   ├─ tools/                   ← the verified tool-package format + example tools
+   ├─ disclosure/              ← honesty model (observed / inferred / unknown)
+   └─ model/                   ← pluggable, model-agnostic on-device loader
 ```
 
-The **desktop helper** (Tauri — hosts the model and system-wide parental controls) arrives in build Phase 5; it is intentionally *not* in this initial scaffold. The extension works on its own with an in-browser model and falls back gracefully when the helper isn't installed.
+A **verified tool package** (`packages/tools`) is the heart of "ready for apps": a typed manifest of `base model + inference structure + proven prompt + golden examples`, Apache‑2.0, with a verification status. Two worked examples ship today — **Tidy Books** (plain‑language bookkeeping) and **Plain Captions** (accessibility captioning) — plus **noad** as a featured tool.
 
-## Run the scaffold
+## Run it
 
 ```bash
 pnpm install
 
-pnpm site:dev    # noad.ca landing page  ->  http://localhost:4321
-pnpm ext:dev     # builds the extension for load-unpacked dev
+pnpm site:dev    # downlow.ca  ->  http://localhost:4321
+pnpm ext:dev     # build the noad tool for load-unpacked dev
+pnpm test        # honesty + tool-package conformance tests
 ```
 
-Then load the extension unpacked (Chrome: `chrome://extensions` → Developer mode → Load unpacked → `apps/extension/.output/chrome-mv3`) and open a page with ad slots — the detector logs what it finds. Replacement, the transparency card, and the model loader land in build phases 2–4 (see `docs/build/00-INDEX.md`).
+## The one rule across everything: honesty
 
-## Model & licensing
-
-The model is chosen in **`model.config.json`** — one file, no code changes. The default is a small **Gemma 4** model; verified **Apache-2.0** alternates (Qwen2.5-0.5B, SmolLM2) are one line away.
-
-> **License note:** Gemma 4 is licensed under **Apache-2.0** ([source](https://ai.google.dev/gemma/apache_2)), so it's a clean public default. Older Gemma versions (1/2/3) use the *Gemma Terms of Use* — confirm per model. Qwen2.5 and SmolLM2 are also verified Apache-2.0.
+No fabricated claims. A tool package is only "verified" when its proven prompt passes its own golden examples. noad never invents an ad disclosure (`observed` / `inferred` / `unknown`, never a guess). Same spirit everywhere: we'd rather say "we don't know" than mislead the people we're trying to help.
 
 ## License
 
-[Apache-2.0](./LICENSE) © And Can Did Inc. — model weights are **not** part of this repo and carry their own upstream licenses.
+[Apache‑2.0](./LICENSE) © And Can Did Inc. Model weights and third‑party tools carry their own (Apache‑2.0‑compatible) upstream licenses. Gemma is a trademark of Google; we link to and credit Google's official downloads and do not redistribute their weights.

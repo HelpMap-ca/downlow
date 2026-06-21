@@ -1,0 +1,82 @@
+---
+import Base from "../../layouts/Base.astro";
+import { listTools, type ToolPackage } from "@downlow/tools";
+
+export function getStaticPaths() {
+  return listTools().map((t) => ({ params: { id: t.id }, props: { tool: t } }));
+}
+
+const { tool } = Astro.props as { tool: ToolPackage };
+---
+
+<Base title={`${tool.name} — downlow.ca`} description={tool.description}>
+  <section aria-labelledby="tool-h">
+    <p><a href="/tools">← All tools</a></p>
+    <h1 id="tool-h">{tool.name}</h1>
+    <p class="lede">{tool.tagline}</p>
+    <span class="badges">
+      <span class="badge apache">Apache‑2.0</span>
+      <span class={`badge ${tool.status}`}>{tool.status}</span>
+      <span class="badge">{tool.category}</span>
+      <span class="badge">{tool.distribution === "browser-extension" ? "browser extension" : "tool package"}</span>
+    </span>
+
+    <p style="margin-top:1.25rem">{tool.description}</p>
+
+    {tool.homepage && (
+      <p><a class="btn" href={tool.homepage}>Get {tool.name} →</a></p>
+    )}
+
+    <h2>What it runs on</h2>
+    <dl class="spec">
+      <div><dt>Base model</dt><dd>{tool.baseModel} <span class="badge apache">Apache‑2.0</span></dd></div>
+      <div><dt>Inference</dt><dd>{tool.inference.kind}</dd></div>
+      <div><dt>Input</dt><dd>{tool.inference.input.description} <em>({tool.inference.input.format})</em></dd></div>
+      <div><dt>Output</dt><dd>{tool.inference.output.description} <em>({tool.inference.output.format})</em></dd></div>
+      <div><dt>Author</dt><dd>{tool.author}</dd></div>
+      {tool.mapTieIn && <div><dt>On the map</dt><dd>{tool.mapTieIn}</dd></div>}
+    </dl>
+
+    {tool.inference.steps && (
+      <>
+        <h2>The structure</h2>
+        <ol class="steps">
+          {tool.inference.steps.map((s) => <li><div>{s}</div></li>)}
+        </ol>
+      </>
+    )}
+
+    <h2>The proven prompt</h2>
+    <p class="note">
+      This is the exact prompt the tool uses. It's open — read it, fork it,
+      improve it. Honesty is built in: the prompt is told never to invent facts.
+    </p>
+    <pre><code>{tool.systemPrompt}</code></pre>
+
+    <h2>Proof it works</h2>
+    <p class="note">
+      A tool earns trust by passing its own golden examples — inputs with a
+      checkable expectation. These are how we move a tool from
+      <em>community</em> to <em>verified</em>.
+    </p>
+    {tool.golden.length === 0 ? (
+      <p>No golden examples yet.</p>
+    ) : (
+      <div class="tool-grid">
+        {tool.golden.map((g) => (
+          <div class="card">
+            <strong>{g.name}</strong>
+            <p style="color:var(--ink-soft);font-size:0.9rem;margin:0.4rem 0 0">Input</p>
+            <pre><code>{g.input}</code></pre>
+            <p style="color:var(--ink-soft);font-size:0.9rem;margin:0.4rem 0 0">Output must include</p>
+            <p>{g.expectContains.map((e) => <code style="margin-right:0.4rem">{e}</code>)}</p>
+          </div>
+        ))}
+      </div>
+    )}
+
+    <p style="margin-top:2rem">
+      <a class="btn secondary" href="/get-model">Don't have a model yet? →</a>
+    </p>
+  </section>
+</Base>

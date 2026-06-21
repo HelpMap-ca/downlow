@@ -2,69 +2,68 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="What 'verified safe' means — noad" description="noad's download is 'verified safe' because of four things you can check yourself: signed installers, published checksums, reproducible builds, and a link to the exact source commit.">
+<Base
+  title="What 'verified safe' means — downlow.ca"
+  description="On downlow, 'safe' isn't a sticker. It's four things you can check yourself: real licenses, published checksums, open source, and proof a tool actually works."
+>
   <section aria-labelledby="vs-h">
     <h1 id="vs-h">What "verified safe" means here</h1>
     <p class="lede">
-      "Safe" should never be a sticker you're asked to trust. For noad it's four
-      concrete things — and you can check every one yourself.
+      "Safe" should never be something you're just asked to trust. On downlow it
+      means concrete things you can check — for both the models and the tools.
     </p>
 
-    <ol class="checklist" style="margin-top:2rem;list-style:none">
+    <h2>For the model</h2>
+    <ol class="checklist" style="margin-top:1.25rem;list-style:none">
       <li>
         <span class="mark">1.</span>
         <span>
-          <strong>Signed installers.</strong> Each installer is code-signed
-          (Windows Authenticode, macOS notarization). Your operating system
-          checks the signature before it runs. We publish the signing
-          certificate's subject so you can confirm it's us.
+          <strong>A real, open license.</strong> We recommend Gemma because it's
+          <a href="https://ai.google.dev/gemma/apache_2" rel="noopener">Apache‑2.0</a> —
+          an OSI license with a patent grant, not a "terms of use" that can change.
         </span>
       </li>
       <li>
         <span class="mark">2.</span>
         <span>
-          <strong>Published checksums.</strong> We publish a SHA-256 for every
-          file and a signed <code>SHASUMS</code> list. Run one command after
-          downloading; if the fingerprint matches, the file wasn't tampered with
-          in transit. <a href="/download">See the verify command →</a>
+          <strong>Straight from the source.</strong> We link to Google's official
+          Gemma downloads and show you the checksum command, rather than
+          re‑hosting weights ourselves. <a href="/get-model">See how →</a>
         </span>
       </li>
+    </ol>
+
+    <h2>For every tool</h2>
+    <ol class="checklist" style="margin-top:1.25rem;list-style:none">
       <li>
         <span class="mark">3.</span>
         <span>
-          <strong>Reproducible builds.</strong> Our CI builds from a tagged
-          commit and publishes build provenance (attestations). Anyone can
-          rebuild from the same source and get the same artifact — so the binary
-          can't hide anything the source doesn't show.
+          <strong>Open and inspectable.</strong> A tool package is a small file:
+          its proven prompt and inference structure are right there to read,
+          fork, and improve. Nothing hidden.
         </span>
       </li>
       <li>
         <span class="mark">4.</span>
         <span>
-          <strong>Open source, exact commit.</strong> Every release links to the
-          precise commit it was built from. Read the code, diff it, build it
-          yourself. Nothing about noad is hidden from you.
-          <a href="https://github.com/noad-ca/noad" rel="noopener">View the source →</a>
+          <strong>Proven by golden examples.</strong> A tool only earns
+          "verified" when it passes its own checkable examples. Until then it's
+          honestly labelled <em>community</em> or <em>experimental</em>.
         </span>
       </li>
     </ol>
 
-    <h2>And what noad does <em>not</em> do</h2>
+    <h2>And what downlow does <em>not</em> do</h2>
     <ul class="checklist">
-      <li><span class="mark">·</span><span>No trackers, no analytics that follow you, no ad SDKs — on this site or in the app.</span></li>
-      <li><span class="mark">·</span><span>Your browsing and your preferences stay on your device by default. The only thing that can ever be sent is an opt-in, anonymized "this card was wrong" report — and only when you choose to send it.</span></li>
-      <li><span class="mark">·</span><span>No account, no sign-in, no cloud profile.</span></li>
+      <li><span class="mark">·</span><span>No trackers, no analytics that follow you, no ad SDKs — on this site or in the tools.</span></li>
+      <li><span class="mark">·</span><span>Your work stays on your device. The model and tools run locally; nothing is uploaded by default.</span></li>
+      <li><span class="mark">·</span><span>No account, no sign‑in, no cloud profile to use a tool.</span></li>
+      <li><span class="mark">·</span><span>We don't redistribute anyone's model weights or claim them as ours — we credit and link to their authors (Gemma is by Google).</span></li>
     </ul>
 
-    <p class="note" style="margin-top:2rem">
-      Honest caveat: noad replaces ad slots in your browser. On some sites that
-      may bump into the site's terms or change its layout — you can turn noad off
-      per site at any time. We never falsify clicks or impressions; we only
-      replace what's drawn on your own screen.
-    </p>
-
     <p style="margin-top:2rem">
-      <a class="btn" href="/download">Download — verified safe →</a>
+      <a class="btn" href="/get-model">Get a safe model →</a>
+      <a class="btn secondary" href="/tools" style="margin-left:0.75rem">Browse the tools</a>
     </p>
   </section>
 </Base>

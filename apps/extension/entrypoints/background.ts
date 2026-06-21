@@ -1,4 +1,4 @@
-import { resolveActiveModel } from "@noad/model";
+import { resolveActiveModel } from "@downlow/model";
 
 // noad background service worker. Scaffold scope: it resolves which on-device
 // model is configured and answers a status query from the options page. Model

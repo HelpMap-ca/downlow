@@ -1,114 +1,110 @@
 ---
 import Base from "../layouts/Base.astro";
+import { listTools } from "@downlow/tools";
+
+const tools = listTools();
+
+// Device-tiered Gemma picks. Sizes are guidance; exact current Gemma 4 variant
+// names + links come from Google's official page (we credit and link, we don't
+// redistribute weights). See get-model for the verify-it-yourself steps.
+const tiers = [
+  { device: "Most phones", model: "Gemma 4 — small", note: "fast, light, runs on a typical phone" },
+  { device: "Most laptops", model: "Gemma 4 — medium", note: "a good balance for everyday laptops" },
+  { device: "Powerful PC", model: "Gemma 4 — large", note: "best quality on a desktop or gaming PC" },
+];
 ---
 
 <Base>
   <section aria-labelledby="hero-h">
-    <div class="grid2">
-      <div>
-        <h1 id="hero-h">See the ad. Honestly.</h1>
-        <p class="lede">
-          Today an ad is a blank screen and a countdown — "your content resumes
-          in 5… 4… 3…". You wait, but you're never told what just happened. noad
-          does the opposite.
-        </p>
-        <p style="margin-top:1.5rem">
-          <a class="btn" href="/download">Download — verified safe →</a>
-        </p>
-        <p class="note" style="margin-top:1rem">
-          Open source · runs on your device · nothing leaves it by default
-        </p>
-      </div>
-
-      <!-- A still mock of the transparency card. No motion; calm by design. -->
-      <div class="card mock" aria-label="Example transparency card">
-        <strong style="font-size:0.95rem">Where an ad would be, you'd see:</strong>
-        <div class="row">
-          <span class="k">What</span>
-          <span>Running shoes <span class="tag observed">observed</span></span>
-        </div>
-        <div class="row">
-          <span class="k">Who</span>
-          <span>BrandX, sold via AdNetworkY <span class="tag observed">observed</span></span>
-        </div>
-        <div class="row">
-          <span class="k">Where</span>
-          <span>this page, just now <span class="tag observed">observed</span></span>
-        </div>
-        <div class="row">
-          <span class="k">Why</span>
-          <span>you read fitness pages <span class="tag inferred">inferred</span></span>
-        </div>
-        <div class="row">
-          <span class="k">Budget</span>
-          <span>not disclosed <span class="tag unknown">unknown</span></span>
-        </div>
-      </div>
-    </div>
+    <h1 id="hero-h">Down Low Able</h1>
+    <blockquote class="verse">
+      “Truly I tell you, whatever you did for one of the least of these brothers
+      and sisters of mine, you did for me.”
+      <cite>— Matthew 25:40</cite>
+    </blockquote>
+    <p class="lede">
+      <strong>down‑low‑able</strong> — <em>downloadable</em>, kept on the
+      <em>low</em> (on your own device), and <em>able</em> (built for
+      accessibility). Get one small open model, then unlock thousands of free
+      apps. Everything Apache‑2.0. Nothing phones home.
+    </p>
+    <p style="margin-top:1.25rem">
+      <a class="btn" href="#get-model">Get a safe model →</a>
+      <a class="btn secondary" href="/tools" style="margin-left:0.75rem">Browse the tools</a>
+    </p>
   </section>
 
-  <section aria-labelledby="how-h">
-    <h2 id="how-h">What noad does</h2>
-    <div class="grid2" style="grid-template-columns:1fr;gap:1.25rem">
-      <div class="card">
-        <strong>Replaces the ad with the truth.</strong>
-        <p style="margin:0.4rem 0 0;color:var(--ink-soft)">
-          When noad sees an ad slot, it swaps in a calm card that says, in plain
-          words, <em>what</em> is being sold, <em>by whom</em>,
-          <em>where and when</em>, and <em>why</em> you're seeing it.
-        </p>
-      </div>
-      <div class="card">
-        <strong>Teaches your own model — honestly.</strong>
-        <p style="margin:0.4rem 0 0;color:var(--ink-soft)">
-          One tap — "show me less of this" — updates the small model that lives
-          on <em>your</em> device. Your preferences become more yours over time.
-          Nothing is sent away.
-        </p>
-      </div>
-      <div class="card">
-        <strong>Parents stay in control.</strong>
-        <p style="margin:0.4rem 0 0;color:var(--ink-soft)">
-          Because noad lives on your device, a simple local password lets a
-          parent set calm, age-appropriate guidance — no account, no cloud.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="honest-h">
-    <h2 id="honest-h">The one rule: noad never makes things up</h2>
+  <section id="get-model" aria-labelledby="gm-h">
+    <h2 id="gm-h">Step 1 — Get a model, once</h2>
     <p class="lede" style="max-width:54ch">
-      Every line on a card is labelled. We'd rather say "we don't know" than
-      guess and call it a fact.
+      We recommend <strong>Gemma</strong> — small, capable open models
+      <strong>by Google</strong> 🙏, licensed
+      <a href="https://ai.google.dev/gemma/apache_2" rel="noopener">Apache‑2.0</a>.
+      Pick the size that fits your device. It downloads once and runs locally.
     </p>
-    <ul class="checklist" style="margin-top:1.5rem">
-      <li>
-        <span class="tag observed">observed</span>
-        <span>Read from a real signal — the ad's own markup, ads.txt, sellers.json, or a "Why am I seeing this?" disclosure.</span>
-      </li>
-      <li>
-        <span class="tag inferred">inferred</span>
-        <span>A reasonable guess from clues on the page — always shown as a guess.</span>
-      </li>
-      <li>
-        <span class="tag unknown">unknown</span>
-        <span>We couldn't verify it. We say so. We never fill the gap.</span>
-      </li>
-    </ul>
-    <p class="note" style="margin-top:1.5rem">
-      The on-device model only ever <em>re-phrases</em> facts noad already has.
-      It is never a source of facts.
+    <div class="tier-grid" style="margin-top:1.5rem">
+      {tiers.map((t) => (
+        <div class="card tier">
+          <span class="device">{t.device}</span>
+          <span class="model">{t.model}</span>
+          <span style="color:var(--ink-soft);font-size:0.95rem">{t.note}</span>
+          <span class="badges"><span class="badge apache">Apache‑2.0</span><span class="badge">by Google</span></span>
+          <a class="btn" href="/get-model" style="margin-top:0.5rem">Get it — verified safe →</a>
+        </div>
+      ))}
+    </div>
+    <p class="note" style="margin-top:1.25rem">
+      Huge thanks to Google for releasing Gemma openly. We link to Google's
+      official downloads and show you how to check the file yourself —
+      <a href="/verified-safe">here's how we mean "safe"</a>.
     </p>
   </section>
 
-  <section aria-labelledby="cta-h">
-    <h2 id="cta-h">Ready to try it?</h2>
-    <p>
-      <a class="btn" href="/download">Download — verified safe →</a>
-      <a class="btn secondary" href="/verified-safe" style="margin-left:0.75rem"
-        >How we prove it's safe</a
-      >
+  <section aria-labelledby="play-h">
+    <h2 id="play-h">Step 2 — Add tools, and the apps appear</h2>
+    <p class="lede" style="max-width:56ch">
+      GitHub shares <em>repos</em>. We go a level up. A
+      <strong>verified tool package</strong> bundles a
+      <strong>proven prompt</strong> with an <strong>inference structure</strong>
+      (how the model is wired). Point your model at one and you have an app —
+      free.
+    </p>
+    <ol class="steps" style="margin-top:1.5rem">
+      <li><div><strong>You already have the model.</strong> One download covers every tool.</div></li>
+      <li><div><strong>Add a tool package.</strong> A small, inspectable file: a proven prompt + an inference structure + golden examples that prove it works.</div></li>
+      <li><div><strong>Use the app.</strong> Bookkeeping, captioning, writing help, and more — all on your device, all Apache‑2.0.</div></li>
+      <li><div><strong>Give back.</strong> The community contributes tools; the best ones get featured and tie into <a href="https://map.ca" rel="noopener">the map</a> so people find real, local help.</div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="tools-h">
+    <h2 id="tools-h">Tools you can use today</h2>
+    <div class="tool-grid" style="margin-top:1.25rem">
+      {tools.map((t) => (
+        <a class="card tool-card" href={`/tools/${t.id}`}>
+          <span class="name">{t.name}</span>
+          <span style="color:var(--ink-soft)">{t.tagline}</span>
+          <span class="badges">
+            <span class="badge apache">Apache‑2.0</span>
+            <span class={`badge ${t.status}`}>{t.status}</span>
+            <span class="badge">{t.category}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <p style="margin-top:1.25rem"><a class="btn secondary" href="/tools">See all tools →</a></p>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why Apache‑2.0, only</h2>
+    <ul class="checklist">
+      <li><span class="mark">✓</span><span><strong>Safest for you.</strong> A real, OSI‑approved license with an explicit patent grant — no surprise terms, no rug‑pulls.</span></li>
+      <li><span class="mark">✓</span><span><strong>Truly free to build on.</strong> Communities and small businesses can ship tools without a lawyer.</span></li>
+      <li><span class="mark">✓</span><span><strong>Where the search is going.</strong> "Apache 2.0", "on‑device AI", "free local LLM" are rising queries — and we want to be the honest home for them.</span></li>
+    </ul>
+    <p style="margin-top:2rem">
+      <a class="btn" href="#get-model">Get a safe model →</a>
+      <a class="btn secondary" href="/tools" style="margin-left:0.75rem">Browse the tools</a>
     </p>
   </section>
 </Base>
