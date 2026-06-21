@@ -237,12 +237,12 @@ noad/
 3. **No layout shift / no startle.** Replacement is box-exact; motion respects reduced-motion.
 4. **Helper is optional.** The extension is fully functional without it.
 5. **Honest "verified safe."** The claim is always backed by checksums + signing + provenance + source link (PR-01, PR-11).
-6. **Permissive weights only.** Confirm a model's license before defaulting to it (Gemma caveat).
+6. **Permissive weights only.** Gemma 4 is Apache-2.0 (https://ai.google.dev/gemma/apache_2) and is a clean default; confirm any other model's license before defaulting to it (older Gemma 1/2/3 use the Gemma Terms of Use).
 
 ## Known risks (carry these into every relevant PR)
 
 - **Ad-network ToS / site breakage** — per-site toggle, box-exact replacement, clear "may break some sites" notice; never falsify the ad auction. Document legal posture before launch.
-- **Gemma license** — Gemma Terms ≠ Apache-2.0; keep Qwen2.5/SmolLM2 as one-line defaults; confirm before public ship.
+- **Gemma license** — Gemma 4 is Apache-2.0 (https://ai.google.dev/gemma/apache_2), so it's a clean default; older Gemma 1/2/3 use the Gemma Terms of Use. Qwen2.5/SmolLM2 remain one-line Apache-2.0 alternates.
 - **Low-end performance** — deterministic card renders immediately; model phrasing is a non-blocking enhancement; q4/q8 + caching; honest "showing raw facts" state.
 - **Loopback security** — loopback-only, random port, token on every call, reject non-extension origins.
 - **Signal coverage** — many sites lack ads.txt/sellers.json/"why this ad"; `unknown` is correct, not failure; catalog grows coverage.

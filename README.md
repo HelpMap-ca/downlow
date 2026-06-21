@@ -57,9 +57,9 @@ Then load the extension unpacked (Chrome: `chrome://extensions` → Developer mo
 
 ## Model & licensing
 
-The model is chosen in **`model.config.json`** — one file, no code changes. The default is a small **Gemma-class** model (Mike's preference); verified **Apache-2.0** alternates (Qwen2.5-0.5B, SmolLM2) are one line away.
+The model is chosen in **`model.config.json`** — one file, no code changes. The default is a small **Gemma 4** model; verified **Apache-2.0** alternates (Qwen2.5-0.5B, SmolLM2) are one line away.
 
-> **License note:** Gemma ships under the *Gemma Terms of Use*, not OSI Apache-2.0. Confirm its terms before shipping it as the public default; otherwise default to one of the verified Apache-2.0 models.
+> **License note:** Gemma 4 is licensed under **Apache-2.0** ([source](https://ai.google.dev/gemma/apache_2)), so it's a clean public default. Older Gemma versions (1/2/3) use the *Gemma Terms of Use* — confirm per model. Qwen2.5 and SmolLM2 are also verified Apache-2.0.
 
 ## License
 

@@ -4,25 +4,27 @@
     "Single source of truth for which on-device model noad runs and how.",
     "Swap models by editing THIS file only — no code changes. The ModelProvider",
     "interface (packages/model/provider.ts) is model- and runtime-agnostic.",
-    "LICENSE NOTE: ship only permissively-licensed weights. Gemma uses the Gemma",
-    "Terms of Use (NOT OSI Apache-2.0) — confirm before shipping it as the public",
-    "default. The 'alternates' below are verified Apache-2.0 and safe to default to."
+    "LICENSE NOTE: ship only permissively-licensed weights. Gemma 4 IS Apache-2.0",
+    "(https://ai.google.dev/gemma/apache_2), so it is a safe public default. Older",
+    "Gemma versions (1/2/3) use the Gemma Terms of Use (https://ai.google.dev/gemma/terms)",
+    "— confirm per model. Qwen2.5 and SmolLM2 are also verified Apache-2.0."
   ],
   "default": "gemma-class",
   "active": "gemma-class",
   "models": {
     "gemma-class": {
-      "label": "Gemma-class small instruct (preferred default — verify license before public ship)",
-      "license": "Gemma Terms of Use",
-      "licenseConfirmed": false,
+      "label": "Gemma 4 small instruct (Apache-2.0 — preferred default)",
+      "license": "Apache-2.0",
+      "licenseConfirmed": true,
+      "licenseSource": "https://ai.google.dev/gemma/apache_2",
       "browser": {
         "runtime": "transformers.js",
-        "repo": "onnx-community/gemma-3-270m-it-ONNX",
+        "repo": "onnx-community/gemma-4-it-ONNX (confirm exact Gemma 4 ONNX repo id when wiring PR-41)",
         "dtype": { "webgpu": "q4", "wasm": "q4" }
       },
       "helper": {
         "runtime": "llama.cpp",
-        "gguf": "gemma model GGUF path (resolved by desktop helper)",
+        "gguf": "Gemma 4 instruct GGUF path (resolved by desktop helper)",
         "quant": "Q4_K_M"
       },
       "promptTemplate": "gemma"
