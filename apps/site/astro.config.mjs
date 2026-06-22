@@ -1,12 +1,11 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
-// noad.ca — static, tracker-free, calm by default.
-// No integrations that inject third-party scripts. A tool about ad transparency
-// must itself ship zero trackers.
+// downlow.ca — static, tracker-free, calm by default. No third-party scripts,
+// no integrations that inject anything. The sitemap is a hand-maintained static
+// file at public/sitemap.xml (kept dependency-free and Astro-version-proof).
 export default defineConfig({
-  site: "https://noad.ca",
-  // Static output: the whole site is plain HTML/CSS, no server, no client JS by default.
+  site: "https://downlow.ca",
   output: "static",
   build: {
     inlineStylesheets: "auto",
